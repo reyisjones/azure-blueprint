@@ -139,7 +139,7 @@
       "<div><dt>" + T("The Playground") + "</dt><dd>" + T("Paste any GitHub Actions, Azure DevOps or GitLab CI file to see its job graph, find mistakes and simulate a run.") + ' <a href="#/playground">' + T("Open it") + "</a>.</dd></div>" +
       "<div><dt>" + T("Practice") + "</dt><dd>" + T("{n} broken pipelines to fix. Each goal turns green as your graph comes to match the target.", { n: AZL.practice.length }) + ' <a href="#/practice">' + T("Start practising") + "</a>.</dd></div>" +
       "</dl></section>";
-    html += "<footer class='foot'><p>" + T("© 2026 reyisjones. Open source: code under the MIT License, course content under CC BY 4.0. Not affiliated with or endorsed by Microsoft, GitHub or GitLab.") +
+    html += "<footer class='foot'><p>" + T("Open source, public domain (CC0 1.0): no ownership claimed. Not affiliated with or endorsed by Microsoft, GitHub or GitLab.") +
       '</p><p><a href="#/legal">' + T("Legal, licences and privacy") + '</a> · <a href="mailto:info@techtaris.net">info@techtaris.net</a></p></footer></div>';
     view.innerHTML = html;
     window.scrollTo(0, 0);

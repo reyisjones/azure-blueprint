@@ -72,7 +72,7 @@ All 26 lessons in the seven modules: 208 steps. The diagram engine gained what-i
 
 ## Security and legal audit
 
-Audited with the ECC toolkit (AgentShield 1.6.0, the security-review, production-audit and OWASP web-perimeter checklists) plus a detect-secrets scan. Result: no secrets; machine paths, design-tool working files and generator prompts removed; strict Content Security Policy and no-referrer policy added; Playground text saved only after the reader edits it; MIT (code) and CC BY 4.0 (content) licences, third-party notices, legal and security policies, and an in-app Legal page with a "delete my saved data" button. Contact: info@techtaris.net.
+Audited with the ECC toolkit (AgentShield 1.6.0, the security-review, production-audit and OWASP web-perimeter checklists) plus a detect-secrets scan. Result: no secrets; machine paths, design-tool working files and generator prompts removed; strict Content Security Policy and no-referrer policy added; Playground text saved only after the reader edits it; a CC0 1.0 public-domain dedication (no ownership claimed), third-party notices, legal and security policies, and an in-app Legal page with a "delete my saved data" button. Contact: info@techtaris.net.
 
 Next: phase 5 (deploy to Azure Static Web Apps with its own GitHub Actions pipeline, sending the security headers listed in `SECURITY.md`).
 

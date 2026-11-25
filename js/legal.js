@@ -1,5 +1,5 @@
 /* Legal, licences and privacy page (#/legal), in English and Spanish.
-   Keep in step with LEGAL.md, LICENSE, LICENSE-CONTENT.md and THIRD_PARTY_NOTICES.md. */
+   Keep in step with LEGAL.md, LICENSE (CC0 1.0) and THIRD_PARTY_NOTICES.md. */
 window.AZL = window.AZL || {};
 
 (function () {
@@ -14,10 +14,9 @@ window.AZL = window.AZL || {};
       del: "Delete my saved data", deleted: "Saved data deleted from this browser.",
       sections: [
         { id: "publisher", h: "Who publishes this course", p: [
-          "Azure Blueprint is an independent, open-source educational project. Its owner and sole contributor, for the concept, content, design and development, is Reyis (<a href=\"https://github.com/reyisjones\" rel=\"noopener noreferrer\">github.com/reyisjones</a>). Contact: " + MAIL + "." ] },
+          "Azure Blueprint is an independent, open-source educational project. It was created and is maintained by Reyis (<a href=\"https://github.com/reyisjones\" rel=\"noopener noreferrer\">github.com/reyisjones</a>), and contributions are welcome under the same CC0 dedication. Contact: " + MAIL + "." ] },
         { id: "licences", h: "Licences", p: [
-          "The <b>source code</b> (HTML, CSS, JavaScript, the tools, and the sample Bicep, script and pipeline files) is released under the <a href=\"LICENSE\">MIT License</a>.",
-          "The <b>course content</b> (lesson text and diagrams, Practice and Cheatsheets text, in English and Spanish) is released under <a href=\"LICENSE-CONTENT.md\">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt it if you credit “Azure Blueprint by reyisjones” and link to the licence.",
+          "The project's own <b>code, tools, samples and course content</b> (lessons, diagrams, Practice and Cheatsheets text, in English and Spanish) are dedicated to the public domain under <a href=\"LICENSE\">CC0 1.0 Universal</a>. No copyright or ownership is claimed: anyone may copy, change and reuse them for any purpose, without permission or attribution.",
           "Third-party parts keep their own licences: js-yaml (MIT), IBM Plex Sans, IBM Plex Sans Condensed and JetBrains Mono (SIL Open Font License 1.1), the Open Design design-system structure (Apache-2.0) and UI/UX Pro Max style data (MIT). See <a href=\"THIRD_PARTY_NOTICES.md\">THIRD_PARTY_NOTICES.md</a>." ] },
         { id: "trademarks", h: "Trademarks and no endorsement", p: [
           "Microsoft, Azure, Azure DevOps, Bicep, Microsoft Entra, Microsoft Foundry, Azure OpenAI, Visual Studio Code and related names are trademarks of the Microsoft group of companies. GitHub is a trademark of GitHub, Inc. GitLab is a trademark of GitLab Inc. Other names belong to their owners.",
@@ -27,7 +26,7 @@ window.AZL = window.AZL || {};
           "You are responsible for the costs, access, data and compliance of anything you deploy. Never put real secrets, keys, customer data or confidential pipeline files into the samples, the Playground or Practice. Names such as <code>rg-demo-dev</code>, <code>demoapp</code> and <code>MY-ORG</code> are placeholders." ] },
         { id: "warranty", h: "Educational content, no warranty", p: [
           "This course is provided “as is” for learning, without warranty of any kind. Cloud services, prices and limits change; check the official Microsoft, GitHub and GitLab documentation before relying on anything here in production. Nothing in this course is professional, legal or security advice.",
-          "To the extent permitted by law, the author is not liable for any loss or damage arising from the use of this course or its samples. The licences above contain the full terms." ] },
+          "To the extent permitted by law, the author is not liable for any loss or damage arising from the use of this course or its samples. The CC0 dedication and the third-party licences contain the full terms." ] },
         { id: "privacy", h: "Privacy", p: [
           "The site has no accounts, cookies, analytics, advertising or trackers, and it makes no requests to other websites: fonts and scripts are served with the site. The Playground and Practice check your YAML inside your browser; nothing is uploaded.",
           "Only this browser's local storage is used, to remember your lesson progress, theme, language, the text in the Playground, your Practice drafts and solved exercises. This data stays on your device. If the site is hosted on the web, the hosting provider may keep standard access logs (for example IP addresses) under its own policy.",
@@ -46,10 +45,9 @@ window.AZL = window.AZL || {};
       del: "Borrar mis datos guardados", deleted: "Se borraron los datos guardados en este navegador.",
       sections: [
         { id: "publisher", h: "Quién publica este curso", p: [
-          "Azure Blueprint es un proyecto educativo independiente y de código abierto. Su propietario y único colaborador, en la idea, el contenido, el diseño y el desarrollo, es Reyis (<a href=\"https://github.com/reyisjones\" rel=\"noopener noreferrer\">github.com/reyisjones</a>). Contacto: " + MAIL + "." ] },
+          "Azure Blueprint es un proyecto educativo independiente y de código abierto. Lo creó y lo mantiene Reyis (<a href=\"https://github.com/reyisjones\" rel=\"noopener noreferrer\">github.com/reyisjones</a>), y se aceptan contribuciones bajo la misma dedicación CC0. Contacto: " + MAIL + "." ] },
         { id: "licences", h: "Licencias", p: [
-          "El <b>código fuente</b> (HTML, CSS, JavaScript, las herramientas y los archivos de ejemplo de Bicep, scripts y pipelines) se publica bajo la <a href=\"LICENSE\">licencia MIT</a>.",
-          "El <b>contenido del curso</b> (texto y diagramas de las lecciones, textos de Práctica y de las Hojas de referencia, en inglés y en español) se publica bajo <a href=\"LICENSE-CONTENT.md\">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. Puedes compartirlo y adaptarlo si das crédito a “Azure Blueprint por reyisjones” y enlazas la licencia.",
+          "El <b>código, las herramientas, los ejemplos y el contenido del curso</b> propios del proyecto (lecciones, diagramas, textos de Práctica y de las Hojas de referencia, en inglés y en español) se dedican al dominio público bajo <a href=\"LICENSE\">CC0 1.0 Universal</a>. No se reclaman derechos de autor ni propiedad: cualquiera puede copiarlos, cambiarlos y reutilizarlos para cualquier fin, sin permiso ni atribución.",
           "Las partes de terceros conservan sus propias licencias: js-yaml (MIT), IBM Plex Sans, IBM Plex Sans Condensed y JetBrains Mono (SIL Open Font License 1.1), la estructura del sistema de diseño de Open Design (Apache-2.0) y los datos de estilo de UI/UX Pro Max (MIT). Consulta <a href=\"THIRD_PARTY_NOTICES.md\">THIRD_PARTY_NOTICES.md</a>." ] },
         { id: "trademarks", h: "Marcas y ausencia de respaldo", p: [
           "Microsoft, Azure, Azure DevOps, Bicep, Microsoft Entra, Microsoft Foundry, Azure OpenAI, Visual Studio Code y los nombres relacionados son marcas del grupo de empresas Microsoft. GitHub es una marca de GitHub, Inc. GitLab es una marca de GitLab Inc. Los demás nombres pertenecen a sus dueños.",
@@ -59,7 +57,7 @@ window.AZL = window.AZL || {};
           "Eres responsable de los costos, el acceso, los datos y el cumplimiento de todo lo que despliegues. Nunca pongas secretos, claves, datos de clientes ni archivos de pipeline confidenciales reales en los ejemplos, el Playground o Práctica. Nombres como <code>rg-demo-dev</code>, <code>demoapp</code> y <code>MY-ORG</code> son de ejemplo." ] },
         { id: "warranty", h: "Contenido educativo, sin garantía", p: [
           "Este curso se ofrece “tal cual” para aprender, sin garantía de ningún tipo. Los servicios en la nube, los precios y los límites cambian; consulta la documentación oficial de Microsoft, GitHub y GitLab antes de usar algo de aquí en producción. Nada de este curso es asesoramiento profesional, legal ni de seguridad.",
-          "En la medida en que lo permita la ley, el autor no es responsable de pérdidas o daños derivados del uso de este curso o de sus ejemplos. Las licencias anteriores contienen los términos completos." ] },
+          "En la medida en que lo permita la ley, el autor no es responsable de pérdidas o daños derivados del uso de este curso o de sus ejemplos. La dedicación CC0 y las licencias de terceros contienen los términos completos." ] },
         { id: "privacy", h: "Privacidad", p: [
           "El sitio no tiene cuentas, cookies, analítica, publicidad ni rastreadores, y no hace solicitudes a otros sitios web: las fuentes y los scripts se sirven con el propio sitio. El Playground y Práctica revisan tu YAML dentro de tu navegador; no se sube nada.",
           "Solo se usa el almacenamiento local de este navegador, para recordar tu progreso en las lecciones, el tema, el idioma, el texto del Playground, tus borradores de Práctica y los ejercicios resueltos. Estos datos se quedan en tu dispositivo. Si el sitio está alojado en la web, el proveedor de alojamiento puede guardar registros de acceso habituales (por ejemplo, direcciones IP) según su propia política.",

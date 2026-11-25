@@ -1,7 +1,8 @@
 # Third-party notices
 
-Azure Blueprint includes or is derived from the following third-party components. Each keeps its
-own licence; the licence texts are included in this repository.
+Azure Blueprint includes or is derived from the following third-party components. They are **not**
+covered by the project's CC0 public-domain dedication: each keeps its own licence, and the licence texts are
+included in this repository.
 
 | Component | Version / source | Licence | Used in | Licence text |
 | --- | --- | --- | --- | --- |

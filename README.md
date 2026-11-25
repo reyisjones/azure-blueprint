@@ -21,6 +21,22 @@ Pages: the course (`#/`), lessons (`#/<lesson>/<step>`), the Playground (`#/play
 
 Nothing is uploaded and no other website is contacted: the YAML checks run in the browser, and a strict Content Security Policy only allows the site's own files. Progress and drafts stay in the browser's local storage.
 
+## Live site and deployment
+
+- **Live site:** https://reyisjones.github.io/azure-blueprint/
+- **Repository:** https://github.com/reyisjones/azure-blueprint
+
+Every push to `main` publishes the site with GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):
+
+1. **Build and validate:** checks the Spanish files (`tools/check_es.js`), then `tools/build_site.js` copies only the public files into `_site/` and fails the run on a missing file, a JavaScript syntax error, a lesson that isn't loaded, a missing Content Security Policy, or anything that looks like a secret or a local path.
+2. **Deploy:** publishes `_site/` to GitHub Pages, then smoke-tests the live URL (home page, scripts, styles, lessons and fonts).
+
+Run it by hand from **Actions → Deploy to GitHub Pages → Run workflow**. Check a build locally before pushing with `node tools/build_site.js` (output in `_site/`, not tracked by Git).
+
+One-time repository setting: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Security: the workflow only reads the repository; just the deploy job can write to Pages (`pages: write`, `id-token: write`). Actions are pinned to full commit SHAs, checkout doesn't keep credentials, and no secrets are needed. Tools, samples, design notes and Git files are never published.
+
 ## Folder structure
 
 ```
@@ -48,11 +64,13 @@ lessons/*.js          one file per lesson: scene + steps (English, the source)
 lessons-es/*.js       Spanish text for each lesson (same structure, text only)
 ROADMAP.md            phases, what was built and what is next
 licenses/             licence texts for the third-party design sources
-AUTHORS.md, LICENSE, LICENSE-CONTENT.md, THIRD_PARTY_NOTICES.md, LEGAL.md, SECURITY.md, CONTRIBUTING.md
+AUTHORS.md, LICENSE (CC0 1.0), THIRD_PARTY_NOTICES.md, LEGAL.md, SECURITY.md, CONTRIBUTING.md
 samples/              Bicep, deploy.sh, the three pipelines, and the Playground examples
 tools/make_templates.py   rebuilds the Playground examples from samples/
 tools/check_es.js     checks the Spanish files line up with the English (run with node)
 tools/link_es.py      adds the lessons-es/ script tags to index.html
+tools/build_site.js   builds and validates the publishable site into _site/
+.github/workflows/deploy.yml   GitHub Actions pipeline: validate, build and deploy to GitHub Pages
 ```
 
 ## How a lesson works
@@ -154,9 +172,9 @@ The intent behind the design ("drafting sheet": paper in light mode, blueprint i
 
 ## Licence and legal
 
-- Copyright © 2026 reyisjones. Code, tools and samples: [MIT License](LICENSE). Course content: [CC BY 4.0](LICENSE-CONTENT.md). Third-party parts: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Public domain: the project's own code, samples and course content are dedicated to the public domain under [CC0 1.0](LICENSE). No ownership is claimed; reuse freely, no attribution needed. Third-party parts keep their own licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Trademarks, no-endorsement statement, authorized use of the samples, warranty and privacy: [LEGAL.md](LEGAL.md) (also shown in the app at `#/legal`).
 - Security reports: [SECURITY.md](SECURITY.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Questions, requests and complaints: **info@techtaris.net**.
 
-Azure Blueprint is an independent open-source project by Reyis ([github.com/reyisjones](https://github.com/reyisjones)), its owner and sole contributor; see [AUTHORS.md](AUTHORS.md). It is not affiliated with, sponsored, endorsed or authorized by Microsoft, GitHub or GitLab.
+Azure Blueprint is an independent open-source project created and maintained by Reyis ([github.com/reyisjones](https://github.com/reyisjones)). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and [AUTHORS.md](AUTHORS.md). It is not affiliated with, sponsored, endorsed or authorized by Microsoft, GitHub or GitLab.

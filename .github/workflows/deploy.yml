@@ -1,0 +1,82 @@
+# Builds, validates and publishes the site to GitHub Pages.
+# Runs on every push to main and on demand (Actions tab → "Deploy to GitHub Pages" → Run workflow).
+# Third-party actions are pinned to full commit SHAs; the version is noted after each.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: the build only reads the repository. Only the deploy job may write to Pages.
+permissions:
+  contents: read
+
+# One deployment at a time; never cancel a deployment that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Check the Spanish translations line up with the English source
+        run: node tools/check_es.js
+
+      - name: Build the site and validate links, scripts and content
+        run: node tools/build_site.js _site
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write      # publish to GitHub Pages
+      id-token: write   # prove the deployment comes from this workflow (OIDC)
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Smoke test the live site
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          check() {
+            curl --fail --silent --show-error --location --retry 6 --retry-delay 10 --retry-all-errors \
+              --output /dev/null --write-out "%{http_code} %{content_type}  $1\n" "${PAGE_URL}$1"
+          }
+          for path in "" js/app.js css/styles.css design/system/tokens.css lessons/regions.js \
+                      lessons-es/regions.js js/vendor/js-yaml.min.js fonts/ibm-plex-sans-latin-400-normal.woff2; do
+            check "$path"
+          done
+          home="$(curl --fail --silent --show-error --location "$PAGE_URL")"
+          grep -q "<title>Azure Blueprint" <<<"$home" \
+            || { echo "The home page does not look like Azure Blueprint"; exit 1; }
+          echo "Live site OK: $PAGE_URL"

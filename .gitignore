@@ -41,3 +41,6 @@ samples/infra/main.json
 
 # Generated design-review snapshots (recreate them before running the detector gate)
 design/reviews/
+
+# Site build output (tools/build_site.js)
+_site/

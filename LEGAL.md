@@ -5,14 +5,16 @@ Contact for every question, request or complaint: **info@techtaris.net**
 
 ## Publisher
 
-Azure Blueprint is an independent, open-source educational project. Its owner and sole contributor (concept,
-content, design and development) is Reyis, [github.com/reyisjones](https://github.com/reyisjones). See [AUTHORS.md](AUTHORS.md).
+Azure Blueprint is an independent, open-source educational project created and maintained by Reyis,
+[github.com/reyisjones](https://github.com/reyisjones). Contributions are welcome under the same CC0 dedication; see
+[CONTRIBUTING.md](CONTRIBUTING.md) and [AUTHORS.md](AUTHORS.md).
 
 ## Licences
 
-- Source code, tools and samples: [MIT License](LICENSE).
-- Course content (lessons, diagrams, Practice and Cheatsheets text, English and Spanish): [CC BY 4.0](LICENSE-CONTENT.md).
-- Third-party components: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- The project's own code, tools, samples and course content (lessons, diagrams, Practice and Cheatsheets text, English
+  and Spanish) are dedicated to the public domain under [CC0 1.0 Universal](LICENSE). No copyright or ownership is claimed:
+  anyone may copy, change and reuse them for any purpose, without permission or attribution.
+- Third-party components are not covered by CC0 and keep their own licences: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Trademarks and no endorsement
 

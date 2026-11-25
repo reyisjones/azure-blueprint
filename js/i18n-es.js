@@ -237,7 +237,7 @@ AZL.es.ui = {
   // legal
   "Legal & privacy": "Aviso legal y privacidad",
   "Legal, licences and privacy": "Aviso legal, licencias y privacidad",
-  "© 2026 reyisjones. Open source: code under the MIT License, course content under CC BY 4.0. Not affiliated with or endorsed by Microsoft, GitHub or GitLab.": "© 2026 reyisjones. Código abierto: código bajo la licencia MIT, contenido del curso bajo CC BY 4.0. Sin afiliación ni respaldo de Microsoft, GitHub o GitLab.",
+  "Open source, public domain (CC0 1.0): no ownership claimed. Not affiliated with or endorsed by Microsoft, GitHub or GitLab.": "Código abierto y de dominio público (CC0 1.0): no se reclama propiedad. Sin afiliación ni respaldo de Microsoft, GitHub o GitLab.",
   "Everything runs in your browser and nothing is uploaded, but the text is saved on this device. Don't paste real secrets.": "Todo corre en tu navegador y no se sube nada, pero el texto se guarda en este dispositivo. No pegues secretos reales."
 };
 
