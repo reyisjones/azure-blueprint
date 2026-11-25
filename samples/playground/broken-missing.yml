@@ -1,0 +1,71 @@
+# BUG: one line is missing. Find it in the graph.
+name: azure-infra
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write    # lets the job request an OIDC token for Azure
+  contents: read
+
+env:
+  RESOURCE_GROUP: rg-demo-dev
+  APP_NAME: demoapp
+  ENVIRONMENT: dev
+
+jobs:
+  lint:
+    name: 1 - Lint Bicep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and lint Bicep
+        run: bash scripts/deploy.sh lint
+
+  preview:
+    name: 2 - What-if preview
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Azure login (OIDC, no secrets in YAML)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: What-if
+        run: bash scripts/deploy.sh whatif
+
+  deploy:
+    name: 3 - Deploy
+    if: github.ref == 'refs/heads/main'
+    environment: dev    # add required reviewers = approval gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy Bicep
+        run: bash scripts/deploy.sh deploy
+
+  smoke:
+    name: 4 - Smoke test
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Check the website answers
+        run: bash scripts/deploy.sh smoke

@@ -1,0 +1,6 @@
+# Normalize line endings; keep binary assets untouched
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.sh text eol=lf

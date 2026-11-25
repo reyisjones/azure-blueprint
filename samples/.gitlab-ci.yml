@@ -1,0 +1,48 @@
+stages: [lint, preview, deploy, smoke]
+
+default:
+  image: mcr.microsoft.com/azure-cli:latest
+
+variables:
+  RESOURCE_GROUP: rg-demo-dev
+  APP_NAME: demoapp
+  ENVIRONMENT: dev
+
+.azure_login:          # hidden job = reusable template
+  id_tokens:
+    GITLAB_OIDC_TOKEN:
+      aud: api://AzureADTokenExchange
+  before_script:
+    - az login --service-principal -u "$AZURE_CLIENT_ID"
+        -t "$AZURE_TENANT_ID" --federated-token "$GITLAB_OIDC_TOKEN"
+    - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+
+lint:
+  stage: lint
+  script:
+    - bash scripts/deploy.sh lint
+
+preview:
+  stage: preview
+  extends: .azure_login
+  script:
+    - bash scripts/deploy.sh whatif
+
+deploy:
+  stage: deploy
+  extends: .azure_login
+  environment: dev
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual     # a person clicks "play" = approval gate
+  script:
+    - bash scripts/deploy.sh deploy
+
+smoke:
+  stage: smoke
+  extends: .azure_login
+  needs: [deploy]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - bash scripts/deploy.sh smoke

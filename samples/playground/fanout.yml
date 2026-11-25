@@ -1,0 +1,62 @@
+# From the "Azure AI Chat" guide: fan-out and fan-in
+name: Azure AI Chat - Teaching Pipeline
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  validate_infrastructure:
+    name: Validate Bicep
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Validate infra/main.bicep"
+
+  build_application:
+    name: Build Chat Application
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "dotnet build"
+
+  test_application:
+    name: Test Chat Application
+    needs: build_application
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "dotnet test"
+
+  deploy_infrastructure:
+    name: Provision Azure Resources
+    needs: [validate_infrastructure, test_application]
+    environment: dev
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Create App Service, Foundry project, App Insights"
+
+  deploy_application:
+    name: Deploy Chat Application
+    needs: deploy_infrastructure
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploy chat UI and API"
+
+  smoke_test:
+    name: Verify Chat Application
+    needs: deploy_application
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Check health and chat response"
+
+  configure_monitoring:
+    name: Verify Monitoring
+    needs: deploy_application
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Check telemetry and alerts"
+
+  deployment_summary:
+    name: Deployment Summary
+    needs: [smoke_test, configure_monitoring]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Done"
