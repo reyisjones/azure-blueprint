@@ -133,6 +133,21 @@ Conditions such as `if:` and `condition:` are treated as true in the simulation.
 
 Link straight to an example with `#/playground/<id>`, for example `#/playground/bug-cycle`.
 
+### Troubleshooting exercise — Successful deployment, failed run
+
+Open `#/playground/azdo` or load **Azure DevOps · Azure infra (4 stages)**. The simulation runs locally. You need no Azure account or live deployment.
+
+1. Under **Make a job fail**, select `SmokeTest`. Press **Run**, then **Approve** when the simulator pauses at `DeployInfra`.
+2. Compare the last two jobs in the run log. Which job targets `environment: dev` in the [sample pipeline](samples/azure-pipelines.yml)? Predict what the environment history would show.
+3. Expand **Check your answer**. Three jobs pass. The deployment to `dev` can show **Succeeded** because `DeployInfra` passed. The overall run shows **Failed** because the separate `Smoke` stage failed.
+
+**Investigate an existing run (optional).** In Azure DevOps, open **Pipelines → Environments → dev → Deployments**. Match the deployment to its pipeline run by run number. Open **Smoke → SmokeTest → Check the website answers** and inspect the first error in the [smoke check](samples/scripts/deploy.sh). No rerun is needed.
+
+- If the Azure CLI lookup fails or the URL is empty, verify the resource group, deployment name and `webAppUrl` output.
+- If the URL is correct and the request returns HTTP 503, check the app’s startup and health logs at the time of the request.
+
+The simulator injects a job failure. Only the actual logs can tell you which operation failed.
+
 ### Change or add an example
 
 1. Edit or add a `.yml` file in `samples/` (find-the-bug examples live in `samples/playground/`).

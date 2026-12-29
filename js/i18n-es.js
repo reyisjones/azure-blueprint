@@ -111,6 +111,11 @@ AZL.es.ui = {
   "Running": "En curso",
 
   // playground
+  "Troubleshooting · Successful deployment, failed run": "Diagnóstico · Despliegue correcto, ejecución fallida",
+  "Under <b>Make a job fail</b>, choose <code>SmokeTest</code>. Select <b>Run</b>, then <b>Approve</b> when prompted. Compare the two final jobs in the run log. What would the deployment history for <code>dev</code> show?": "En <b>Hacer fallar un job</b>, elige <code>SmokeTest</code>. Pulsa <b>Ejecutar</b> y después <b>Aprobar</b> cuando se te pida. Compara los dos últimos jobs del registro. ¿Qué mostraría el historial de despliegues de <code>dev</code>?",
+  "Check your answer": "Comprueba tu respuesta",
+  "Only <code>DeployInfra</code> targets <code>dev</code>. It passed, so the deployment can show success. The separate <code>SmokeTest</code> job failed, so the run failed with 3 of 4 jobs passed.": "Solo <code>DeployInfra</code> apunta a <code>dev</code>. Como ese job terminó correctamente, el despliegue puede aparecer como exitoso. El job independiente <code>SmokeTest</code> falló, así que la ejecución falló con 3 de 4 jobs correctos.",
+  "In Azure DevOps, open <b>Environments → dev → Deployments</b>. Follow the matching run to <b>Smoke → SmokeTest → Check the website answers</b>. Check whether the script retrieved the URL and what error the request returned. The simulator only models job outcomes.": "En Azure DevOps, abre <b>Environments → dev → Deployments</b>. Abre la ejecución correspondiente y ve a <b>Smoke → SmokeTest → Check the website answers</b>. Comprueba si el script obtuvo la URL y qué error devolvió la solicitud. El simulador solo representa los resultados de los jobs.",
   "See your pipeline as a graph. Paste a GitHub Actions, Azure DevOps or GitLab CI file: the graph redraws as you type, mistakes are marked in red, and <b>Run</b> simulates the whole pipeline.": "Mira tu pipeline como un grafo. Pega un archivo de GitHub Actions, Azure DevOps o GitLab CI: el grafo se redibuja mientras escribes, los errores se marcan en rojo y <b>Ejecutar</b> simula todo el pipeline.",
   "Load an example": "Cargar un ejemplo",
   "Choose…": "Elige…",

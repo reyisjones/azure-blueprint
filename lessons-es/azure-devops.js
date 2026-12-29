@@ -33,7 +33,7 @@ AZL.registerLessonEs("azure-devops", {
       code: "stage Deploy" },
     { short: "La ejecución", title: "Lee la ejecución: vista de stages, registros, reintentar",
       body: ["Una ejecución muestra los stages como un grafo. Haz clic en un stage para ver sus jobs y los registros de las tareas; los stages fallidos se pueden volver a ejecutar sin repetir los que pasaron.",
-             "Para más detalle, ejecuta con <b>Enable system diagnostics</b> o define <code>system.debug: true</code>. <a href=\"#/playground/azdo\">Abre este pipeline en el Playground</a>."],
+             "Para más detalle, ejecuta con <b>Enable system diagnostics</b> o define <code>system.debug: true</code>. <a href=\"#/playground/azdo\">Practica en el Playground con un despliegue correcto y una prueba de humo fallida</a>."],
       m: { concept: "ejecución del pipeline" } }
   ],
   nodes: { repo: ["Repo", "Azure Repos o GitHub"], yml: ["azure-pipelines.yml", "definición del pipeline"], pool: ["Pool de agentes"],

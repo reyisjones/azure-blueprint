@@ -25,6 +25,10 @@ AZL.renderPlayground = function (view, ui) {
     '<section class="card pg-graph"><div class="row graph-head"><span class="label">' + I("pipeline", 14) + " " + T("Job graph") + "</span>" +
     '<div class="run-controls"><label class="muted">' + T("Make a job fail") + ' <select id="failSel"><option value="">' + T("none") + "</option></select></label>" +
     '<button class="btn" id="resetBtn">' + I("replay", 16) + " " + T("Reset") + '</button><button class="btn primary" id="runBtn">' + I("play", 16) + " " + T("Run") + "</button></div></div>" +
+    '<section id="smokeExercise" hidden><h3>' + T("Troubleshooting · Successful deployment, failed run") + "</h3>" +
+    "<p>" + T("Under <b>Make a job fail</b>, choose <code>SmokeTest</code>. Select <b>Run</b>, then <b>Approve</b> when prompted. Compare the two final jobs in the run log. What would the deployment history for <code>dev</code> show?") + "</p>" +
+    "<details><summary>" + T("Check your answer") + "</summary>" +
+    "<p>" + T("Only <code>DeployInfra</code> targets <code>dev</code>. It passed, so the deployment can show success. The separate <code>SmokeTest</code> job failed, so the run failed with 3 of 4 jobs passed.") + "</p><p>" + T("In Azure DevOps, open <b>Environments → dev → Deployments</b>. Follow the matching run to <b>Smoke → SmokeTest → Check the website answers</b>. Check whether the script retrieved the URL and what error the request returned. The simulator only models job outcomes.") + "</p></details></section>" +
     '<div class="stage"><div class="svg-wrap"><svg id="pgDiagram" role="img" aria-label="' + T("Pipeline job graph") + '"></svg><div class="pg-empty" id="pgEmpty" hidden></div></div>' +
     '<div class="stage-foot"><div class="legend"><span><i class="lg lg-run"></i>' + T("running") + '</span><span><i class="lg lg-ok"></i>' + T("passed") + '</span><span><i class="lg lg-fail"></i>' + T("failed") + "</span>" +
     '<span><i class="lg lg-wait"></i>' + T("waiting / skipped") + '</span><span><i class="lg lg-request"></i>' + T("approval needed") + '</span></div><span class="run-status" id="runStatus" role="status">' + T("Ready") + "</span></div></div>" +
@@ -73,6 +77,9 @@ AZL.renderPlayground = function (view, ui) {
   /* ---------- analyse ---------- */
   function analyse() {
     graph = AZL.parsePipeline(code.value);
+    var exercise = document.getElementById("smokeExercise");
+    exercise.hidden = !tpls.some(function (t) { return t.id === "azdo" && t.text === code.value; });
+    if (exercise.hidden) exercise.querySelector("details").open = false;
     drawGutter();
     document.getElementById("pgPlatform").textContent = graph.platform ? PLATFORM[graph.platform] : "";
     var errs = graph.issues.filter(function (i) { return i.level === "error"; }).length, warns = graph.issues.length - errs;

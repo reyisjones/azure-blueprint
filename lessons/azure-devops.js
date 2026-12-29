@@ -146,7 +146,7 @@ AZL.registerLesson({
       metrics: { concept: "pipeline run", where: "Pipelines → Runs" },
       body: [
         "A run shows the stages as a graph. Click a stage for its jobs and task logs; failed stages can be re-run without repeating the ones that passed.",
-        "For more detail, run with <b>Enable system diagnostics</b> or set <code>system.debug: true</code>. <a href=\"#/playground/azdo\">Open this pipeline in the Playground</a>."
+        "For more detail, run with <b>Enable system diagnostics</b> or set <code>system.debug: true</code>. <a href=\"#/playground/azdo\">Try the Playground exercise on a successful deployment and a failed smoke test</a>."
       ]
     }
   ]
